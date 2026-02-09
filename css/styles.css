@@ -1,0 +1,1169 @@
+/* =========================================
+   1. VARIABLES Y CONFIGURACIÓN BASE
+   ========================================= */
+:root {
+    --rojo-marca: #981b1e;
+    --rojo-oscuro: #7a1518;
+    --negro: #111111;
+    --gris-fondo: #f8f9fa;
+    --gris-texto: #555555;
+    --blanco: #ffffff;
+    --shadow-suave: 0 10px 30px rgba(0,0,0,0.05);
+    --shadow-3d: -20px 20px 60px rgba(0,0,0,0.25);
+}
+
+* { box-sizing: border-box; transition: all 0.3s ease; }
+
+body {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    background-color: var(--blanco);
+    color: var(--negro);
+    overflow-x: hidden; /* Evita scroll horizontal por animaciones */
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; padding: 0; margin: 0; }
+button { font-family: inherit; }
+
+/* =========================================
+   2. NAVBAR (Navegación)
+   ========================================= */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%; position: fixed; top: 0; width: 100%;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    z-index: 1000; border-bottom: 1px solid rgba(0,0,0,0.05);
+    height: 80px;
+}
+.navbar.scrolled { box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo-icon { font-size: 28px; color: var(--rojo-marca); }
+.logo-text { font-size: 24px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
+.logo-text span { display: block; font-size: 11px; font-weight: 500; color: var(--gris-texto); letter-spacing: 0; text-transform: uppercase; margin-top: 2px; }
+
+/* Menú Escritorio */
+.nav-menu { display: flex; gap: 30px; align-items: center; }
+.nav-link { font-weight: 600; font-size: 15px; color: #444; position: relative; }
+.nav-link:hover, .nav-link.active { color: var(--rojo-marca); }
+.nav-link::after {
+    content: ''; position: absolute; bottom: -5px; left: 0; width: 0%; height: 2px;
+    background: var(--rojo-marca); transition: 0.3s;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* Botones Navbar */
+.nav-actions { display: flex; gap: 15px; align-items: center; }
+.btn-primary { 
+    background: var(--rojo-marca); color: var(--blanco); 
+    padding: 10px 24px; border-radius: 6px; font-weight: 700; font-size: 14px;
+    border: 2px solid var(--rojo-marca); cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { 
+    background: var(--rojo-oscuro); border-color: var(--rojo-oscuro); 
+    transform: translateY(-2px); box-shadow: 0 5px 15px rgba(152, 27, 30, 0.2); 
+}
+
+.btn-outline { 
+    border: 2px solid var(--negro); color: var(--negro); background: transparent;
+    padding: 8px 20px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover { background: var(--negro); color: var(--blanco); }
+
+.hamburger { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--negro); }
+
+/* =========================================
+   3. HERO SECTION (Portada)
+   ========================================= */
+.hero {
+    padding: 140px 5% 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    background: linear-gradient(180deg, #fff 0%, #fef6f6 100%);
+    min-height: 90vh;
+}
+
+.hero-content h1 { 
+    font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; 
+    color: var(--negro); letter-spacing: -1.5px; 
+}
+.highlight { color: var(--rojo-marca); position: relative; }
+
+.hero-content p { 
+    font-size: 18px; color: var(--gris-texto); margin-bottom: 40px; 
+    line-height: 1.6; max-width: 500px; 
+}
+
+.hero-buttons { display: flex; gap: 15px; margin-bottom: 40px; }
+.btn-primary.large, .btn-outline.large { padding: 15px 30px; font-size: 16px; }
+
+.hero-stats { 
+    display: flex; gap: 40px; padding-top: 30px; border-top: 1px solid #eee; 
+}
+.stat-item strong { display: block; font-size: 32px; font-weight: 800; color: var(--negro); }
+.stat-item span { font-size: 13px; color: var(--gris-texto); text-transform: uppercase; font-weight: 600; }
+
+/* =========================================
+   4. MOCKUP DIARIO 3D (CANVAS PDF)
+   ========================================= */
+.hero-image { 
+    position: relative; perspective: 1500px; 
+    display: flex; justify-content: center; align-items: center;
+}
+
+/* Contenedor de la hoja */
+.paper-preview {
+    width: 400px; 
+    height: auto;
+    /* Fondo transparente, IMPORTANTE para que no se vea marco gris */
+    background: transparent; 
+    border: none;
+    /* Sombra realista difuminada, sin lineas duras */
+    box-shadow: -15px 15px 50px rgba(0,0,0,0.3);
+    transform: rotateY(-15deg) rotateX(5deg);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    /* Padding 0 para que la hoja toque el borde exacto */
+    padding: 0; 
+    line-height: 0; /* Elimina espacio fantasma debajo del canvas */
+}
+
+/* Efecto al pasar el mouse */
+.paper-preview:hover {
+    transform: rotateY(0deg) rotateX(0deg) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* El Canvas donde se pinta el PDF */
+#pdf-render {
+    display: block; 
+    width: 100%; 
+    height: auto;
+    /* Forzamos que el papel sea blanco, no transparente */
+    background-color: #ffffff; 
+}
+.pdf-container {
+    flex-grow: 1; overflow: auto; 
+    display: flex; justify-content: center; padding: 40px;
+    background-color: #1a1a1a; /* Fondo oscuro detrás del papel */
+}
+#the-canvas {
+    /* Quitamos max-width para que JS controle el tamaño exacto */
+    display: block;
+    background-color: white; 
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+/* Spinner de carga */
+.loading-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #f8f8f8; color: #999;
+    display: flex; align-items: center; justify-content: center; 
+    flex-direction: column; gap: 10px; font-size: 12px; font-weight: bold;
+}
+
+/* Etiqueta Flotante */
+.live-badge {
+    position: absolute; top: 30px; right: -20px;
+    background: var(--negro); color: var(--blanco);
+    padding: 10px 20px; border-radius: 50px;
+    font-weight: bold; font-size: 13px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2); z-index: 20;
+    animation: float 3s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
+/* =========================================
+/* =========================================
+   5. TICKER FINANCIERO (ESTILO ABITAB)
+   ========================================= */
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #111; /* Negro financiero */
+    color: white;
+    padding: 10px 0;
+    border-bottom: 3px solid var(--rojo-marca); /* Toque de marca */
+}
+
+.ticker {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 40s linear infinite; /* Velocidad */
+}
+
+.ticker-item {
+    margin-right: 40px;
+    font-family: 'Roboto', monospace; /* Fuente tipo números */
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.05); /* Fondo sutil */
+    padding: 5px 15px;
+    border-radius: 4px;
+}
+
+.moneda-flag { font-size: 16px; }
+.moneda-name { font-weight: 900; color: #ddd; margin-right: 5px; }
+
+.valor-box { display: flex; flex-direction: column; line-height: 1; font-size: 10px; color: #aaa; }
+.valor-num { font-size: 14px; font-weight: bold; color: white; }
+
+/* Colores de Variación */
+.trend-up { color: #00e676; font-size: 10px; margin-left: 5px; } /* Verde Neón */
+.trend-down { color: #ff1744; font-size: 10px; margin-left: 5px; } /* Rojo Neón */
+.trend-equal { color: #999; font-size: 10px; margin-left: 5px; }
+
+@keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+/* =========================================
+   6. SERVICIOS
+   ========================================= */
+.services { padding: 100px 5%; background: var(--gris-fondo); }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-title { font-size: 36px; font-weight: 800; margin-bottom: 15px; }
+.section-subtitle { color: var(--gris-texto); font-size: 18px; max-width: 600px; margin: 0 auto; }
+
+.grid-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+.card {
+    background: var(--blanco); padding: 40px 30px; border-radius: 16px;
+    border: 1px solid rgba(0,0,0,0.05); text-align: left;
+    position: relative; overflow: hidden;
+}
+.card:hover { transform: translateY(-10px); box-shadow: var(--shadow-suave); border-color: rgba(152, 27, 30, 0.2); }
+
+.icon-box {
+    width: 60px; height: 60px; background: #fef2f2; color: var(--rojo-marca);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 25px;
+}
+.card h3 { font-size: 20px; font-weight: 700; margin-bottom: 15px; }
+.card p { color: var(--gris-texto); font-size: 15px; line-height: 1.6; margin-bottom: 25px; }
+.link-arrow { color: var(--rojo-marca); font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 5px; }
+.link-arrow:hover { gap: 10px; }
+
+/* =========================================
+   7. CTA FINAL
+   ========================================= */
+.cta-section {
+    margin: 80px 5%; background: var(--negro); color: white;
+    padding: 80px 60px; border-radius: 20px; text-align: center;
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+}
+.cta-section h2 { font-size: 36px; margin-bottom: 20px; }
+.white-btn { background: white; color: var(--negro); border: none; }
+.white-btn:hover { background: #eee; transform: translateY(-2px); }
+
+/* =========================================
+   8. FOOTER
+   ========================================= */
+/* =========================================
+   FOOTER DARK PRO (Estilo Web Antigua Mejorado)
+   ========================================= */
+.footer-dark {
+    background-color: #111; /* Negro suave */
+    color: #bbb;
+    padding-top: 70px;
+    font-size: 14px;
+    border-top: 4px solid var(--rojo-marca); /* Línea roja arriba */
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5% 50px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr; /* 3 Columnas */
+    gap: 50px;
+}
+
+.footer-col h4 {
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* Columna Marca */
+.footer-brand {
+    font-family: 'Manrope', sans-serif; /* Tu fuente actual */
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+.footer-desc { line-height: 1.8; color: #888; }
+
+/* Enlaces */
+.footer-links li { margin-bottom: 12px; }
+.footer-links a { 
+    color: #bbb; text-decoration: none; transition: 0.3s; 
+    display: inline-flex; align-items: center; gap: 8px;
+}
+.footer-links a::before { content: '›'; color: var(--rojo-marca); font-weight: bold; font-size: 18px; line-height: 0; }
+.footer-links a:hover { color: white; transform: translateX(5px); }
+
+/* Lista de Contacto */
+.footer-contact li {
+    display: flex; gap: 15px; margin-bottom: 20px; align-items: flex-start;
+}
+.footer-contact i {
+    color: var(--rojo-marca); font-size: 18px; margin-top: 3px;
+}
+.footer-contact a { color: #bbb; text-decoration: none; }
+.footer-contact a:hover { color: white; text-decoration: underline; }
+
+/* Copyright Bar */
+.footer-copyright {
+    background: #000;
+    padding: 20px 5%;
+    text-align: center;
+    font-size: 13px;
+    color: #555;
+    border-top: 1px solid #222;
+}
+
+/* Responsive Móvil */
+@media (max-width: 900px) {
+    .footer-container { grid-template-columns: 1fr; gap: 40px; }
+    .footer-brand { text-align: center; }
+    .footer-desc { text-align: center; }
+}
+
+/* =========================================
+   9. VISOR DE PDF (MODAL)
+   ========================================= */
+.pdf-modal {
+    display: none; /* Oculto por defecto */
+    position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(15, 15, 15, 0.98); /* Fondo casi negro */
+    backdrop-filter: blur(5px);
+    flex-direction: column;
+}
+.pdf-modal.active { display: flex; animation: fadeIn 0.3s ease; }
+
+.pdf-toolbar {
+    background: white; padding: 10px 30px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    border-bottom: 3px solid var(--rojo-marca);
+}
+
+.pdf-title { font-weight: 800; font-size: 16px; color: var(--negro); display: flex; align-items: center; gap: 10px; }
+.pdf-controls { display: flex; align-items: center; gap: 15px; font-weight: bold; font-family: monospace; font-size: 14px; }
+
+.control-btn {
+    background: var(--gris-fondo); border: none; width: 32px; height: 32px; border-radius: 50%;
+    cursor: pointer; transition: 0.2s; color: var(--negro);
+    display: flex; align-items: center; justify-content: center;
+}
+.control-btn:hover { background: var(--rojo-marca); color: white; }
+
+.pdf-actions { display: flex; gap: 15px; align-items: center; }
+.action-btn { background: var(--negro); color: white; padding: 8px 15px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+.close-btn { background: transparent; border: none; font-size: 24px; cursor: pointer; color: #555; }
+.close-btn:hover { color: var(--rojo-marca); transform: rotate(90deg); }
+
+/* Área de Lectura */
+.pdf-container {
+    flex-grow: 1; 
+    overflow: auto; /* Permite scroll si haces zoom in */
+    display: flex; 
+    align-items: center;     /* Centrado Vertical */
+    justify-content: center; /* Centrado Horizontal */
+    padding: 20px;
+    background-color: #1a1a1a; 
+    height: calc(100vh - 60px); /* Ocupa toda la altura menos la barra */
+}
+.pdf-container:active { cursor: grabbing; }
+
+#the-canvas {
+    display: block;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    background-color: white; 
+    /* Quitamos max-width/width para que JS controle el tamaño exacto */
+    transition: width 0.2s ease, height 0.2s ease; /* Suaviza el zoom */
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* =========================================
+   10. RESPONSIVE (MÓVIL)
+   ========================================= */
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 100px; }
+    .hero-content { order: 2; }
+    .hero-image { order: 1; margin-bottom: 40px; }
+    .paper-preview { width: 300px; }
+    
+    .hero-buttons, .hero-stats { justify-content: center; }
+    .hero-content h1 { font-size: 36px; }
+
+    /* Menú Hamburguesa */
+    .hamburger { display: block; z-index: 1001; }
+    .desktop-only { display: none; }
+    
+    .nav-menu {
+        position: fixed; top: 0; right: -100%; width: 80%; height: 100vh;
+        background: white; flex-direction: column; padding: 80px 30px; align-items: flex-start;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.1); transition: 0.4s;
+    }
+    .nav-menu.active { right: 0; }
+    .nav-link { font-size: 18px; width: 100%; padding: 10px 0; border-bottom: 1px solid #eee; }
+
+    .mobile-actions { display: block; margin-top: 30px; width: 100%; }
+    .mobile-actions .btn-outline { width: 100%; justify-content: center; margin-bottom: 10px; }
+
+    .footer-grid { grid-template-columns: 1fr; }
+    
+    /* Visor PDF Móvil */
+    .pdf-toolbar { flex-wrap: wrap; gap: 10px; padding: 10px; }
+    .pdf-title { width: 100%; font-size: 14px; order: 1; }
+    .pdf-controls { width: 100%; justify-content: center; order: 3; margin-top: 5px; }
+    .pdf-actions { margin-left: auto; order: 2; }
+    .action-btn { display: none; } /* Ocultar descarga en móvil para ahorrar espacio */
+    .pdf-container { padding: 10px; align-items: flex-start; }
+}
+
+@media (min-width: 901px) { 
+    .mobile-actions { display: none; } 
+}
+
+/* =========================================
+   11. BUSCADOR DE EDICTOS (ESTILO GOOGLE)
+   ========================================= */
+.search-section { padding: 60px 5%; background: white; text-align: center; }
+
+.search-container { max-width: 800px; margin: 0 auto; }
+
+.search-bar-wrapper {
+    display: flex; align-items: center;
+    background: white;
+    border: 2px solid #eee;
+    border-radius: 50px;
+    padding: 5px 5px 5px 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+.search-bar-wrapper:focus-within {
+    border-color: var(--rojo-marca);
+    box-shadow: 0 10px 40px rgba(152, 27, 30, 0.15);
+}
+
+.search-icon { color: #999; font-size: 18px; margin-right: 15px; }
+
+.search-input {
+    flex-grow: 1; border: none; outline: none;
+    font-size: 16px; font-family: 'Manrope', sans-serif;
+    color: var(--negro);
+}
+
+.search-btn { border-radius: 50px !important; padding: 12px 35px !important; }
+
+.search-tags { margin-top: 20px; font-size: 13px; color: #666; }
+.tag {
+    display: inline-block; background: #f4f6f8; padding: 5px 12px;
+    border-radius: 20px; color: #555; text-decoration: none; margin: 0 5px;
+    font-weight: 600; transition: 0.2s;
+}
+.tag:hover { background: var(--rojo-marca); color: white; }
+
+
+/* =========================================
+   12. CENTRO DE DESCARGAS (TARJETAS PRO)
+   ========================================= */
+.downloads-section { padding: 80px 5%; background: var(--gris-fondo); }
+
+.grid-downloads {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px; max-width: 1200px; margin: 0 auto;
+}
+
+.download-card {
+    background: white; padding: 20px; border-radius: 12px;
+    display: flex; align-items: center; gap: 15px;
+    border: 1px solid rgba(0,0,0,0.05); transition: 0.3s;
+}
+.download-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-suave); border-color: var(--rojo-marca); }
+
+.file-icon {
+    width: 50px; height: 50px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+}
+.file-icon.pdf { background: #fee2e2; color: #dc2626; } /* Rojo suave */
+.file-icon.word { background: #e0f2fe; color: #0284c7; } /* Azul suave */
+
+.file-info h4 { font-size: 15px; font-weight: 700; margin: 0 0 5px 0; }
+.file-info span { font-size: 11px; color: #888; text-transform: uppercase; font-weight: 600; }
+
+.btn-download {
+    margin-left: auto; width: 35px; height: 35px; border-radius: 50%;
+    background: #f8f9fa; color: var(--negro); display: flex; align-items: center; justify-content: center;
+    transition: 0.2s;
+}
+.download-card:hover .btn-download { background: var(--negro); color: white; }
+
+
+/* =========================================
+   13. FORMULARIO DE CONTACTO
+   ========================================= */
+.contact-form-section { padding: 80px 5%; background: white; }
+
+.contact-grid-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+    max-width: 1100px; margin: 0 auto; align-items: stretch;
+}
+
+.form-container {
+    background: var(--gris-fondo); padding: 40px; border-radius: 16px;
+}
+.form-container h3 { margin-top: 0; font-size: 24px; margin-bottom: 20px; }
+
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: #444; }
+.input-group input, .input-group textarea {
+    width: 100%; padding: 12px 15px; border: 1px solid #ddd;
+    border-radius: 6px; font-family: 'Manrope', sans-serif; font-size: 15px;
+    transition: 0.3s;
+}
+.input-group input:focus, .input-group textarea:focus {
+    border-color: var(--rojo-marca); outline: none; background: white;
+}
+
+.map-container {
+    border-radius: 16px; overflow: hidden; min-height: 400px;
+    box-shadow: var(--shadow-suave);
+}
+
+@media (max-width: 900px) {
+    .contact-grid-layout { grid-template-columns: 1fr; }
+    .map-container { height: 300px; min-height: auto; }
+}
+
+/* =========================================
+   ESTILOS NUEVOS (PÁGINAS INTERNAS)
+   ========================================= */
+
+/* Tablas de Precios */
+.pricing-card-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-suave);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.pricing-header {
+    background: var(--rojo-marca);
+    color: white;
+    padding: 15px 30px;
+    font-weight: 800;
+    font-size: 18px;
+    display: flex; align-items: center; gap: 10px;
+}
+
+.pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pricing-table th {
+    background: #fcfcfc;
+    text-align: left;
+    padding: 15px 30px;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #888;
+    border-bottom: 1px solid #eee;
+}
+
+.pricing-table td {
+    padding: 20px 30px;
+    border-bottom: 1px solid #eee;
+    color: var(--negro);
+}
+.pricing-table tr:last-child td { border-bottom: none; }
+
+.pricing-table .price {
+    font-weight: 800;
+    color: var(--rojo-marca);
+    font-size: 18px;
+    text-align: right;
+}
+.text-right { text-align: right; }
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+    .pricing-table th, .pricing-table td { padding: 15px; font-size: 14px; }
+    .pricing-table .price { font-size: 16px; }
+}
+
+/* =========================================
+   14. SERVICIOS DETALLADOS (ESTILO HYBRID)
+   ========================================= */
+
+.grid-services-detailed {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card-pro {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Efecto Hover */
+.service-card-pro:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border-color: rgba(152, 27, 30, 0.2);
+}
+
+/* Tarjeta Central Destacada (Empresas) */
+.service-card-pro.featured {
+    border-top: 5px solid var(--rojo-marca);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+}
+
+.card-icon-top {
+    font-size: 40px;
+    color: var(--rojo-marca);
+    margin-bottom: 25px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* Títulos */
+.service-card-pro h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: var(--negro);
+}
+
+/* La Lista de Chequeo */
+.service-list {
+    text-align: left;
+    margin-bottom: 30px;
+    flex-grow: 1; /* Empuja el botón hacia abajo */
+    padding-left: 10px;
+}
+
+.service-list li {
+    margin-bottom: 15px;
+    color: #555;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.service-list li i {
+    color: var(--rojo-marca);
+    font-size: 14px;
+    background: #fef2f2; /* Círculo rojo muy suave detrás del check */
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* Botones anchos */
+.full-width {
+    width: 100%;
+    justify-content: center;
+}
+
+.logo-text.brand-red {
+    color: var(--rojo-marca); /* Ahora es rojo bordó */
+    margin-left: 0; /* Ajuste por haber quitado el icono */
+}
+
+/* CTA MODERNIZADO */
+.cta-modern {
+    background: linear-gradient(135deg, #222 0%, #111 100%); /* Fondo oscuro elegante */
+    padding: 80px 5%;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decoración de fondo sutil (opcional) */
+.cta-modern::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(circle at 20% 50%, rgba(185, 28, 28, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.cta-content h2 { font-size: 36px; font-weight: 800; margin-bottom: 15px; }
+.cta-content p { font-size: 18px; color: #aaa; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+.cta-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+.btn-outline.white-border {
+    border-color: rgba(255,255,255,0.3);
+    color: white;
+}
+.btn-outline.white-border:hover {
+    background: white;
+    color: var(--negro);
+    border-color: white;
+}
+
+/* =========================================
+   LOGO APILADO (Estilo Bloque Compacto)
+   ========================================= */
+
+.logo-stacked-container {
+    display: flex;
+    align-items: center; /* Centrado verticalmente */
+    gap: 12px; /* Espacio entre el bloque rojo y el texto gris */
+}
+
+/* El Bloque Rojo (La / hoja) */
+.logo-title-block {
+    display: flex;
+    flex-direction: column; /* Uno arriba del otro */
+    line-height: 0.8; /* Súper compacto, para que se toquen */
+    align-items: flex-start; /* Alineados a la izquierda */
+}
+
+.logo-line-1 {
+    font-family: 'Montserrat', sans-serif; /* Usamos Montserrat por ser más geométrica */
+    font-weight: 900; /* Extra Black */
+    font-size: 26px; /* Ajuste para proporción */
+    color: var(--rojo-marca);
+    letter-spacing: -1px;
+    margin-left: 2px; /* Pequeño ajuste óptico para alinear con la H */
+}
+
+.logo-line-2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 38px; /* "hoja" es más grande visualmente */
+    color: var(--rojo-marca);
+    letter-spacing: -2px;
+}
+
+/* El Bloque Gris (Judicial / y Comercial) */
+.logo-tagline-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 2px solid #ccc; /* La línea vertical divisoria */
+    padding-left: 10px;
+    height: 40px; /* Altura para controlar la línea */
+}
+
+.logo-tagline-block span {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #444; /* Gris oscuro sólido */
+    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+
+/* Ajuste Responsivo para Móviles */
+@media (max-width: 768px) {
+    .logo-line-1 { font-size: 20px; }
+    .logo-line-2 { font-size: 28px; }
+    .logo-tagline-block span { font-size: 10px; }
+    .logo-tagline-block { height: 30px; }
+}
+/* =========================================
+   LOGO BLANCO (VARIACIÓN PARA FOOTER)
+   ========================================= */
+
+/* 1. Cambia "La hoja" (que era rojo) a Blanco Puro */
+.logo-stacked-container.white-mode .logo-line-1,
+.logo-stacked-container.white-mode .logo-line-2 {
+    color: #ffffff !important;
+}
+
+/* 2. Cambia la línea vertical a semitransparente blanca */
+.logo-stacked-container.white-mode .logo-tagline-block {
+    border-left-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* 3. Cambia "Judicial y Comercial" (que era gris oscuro) a Gris Perla */
+.logo-stacked-container.white-mode .logo-tagline-block span {
+    color: #e0e0e0 !important; /* Casi blanco */
+}
+
+/* =========================================
+   LOGO FOOTER (CORRECCIÓN FINAL: BLANCO Y ALINEADO)
+   ========================================= */
+
+.footer-logo-wrapper {
+    display: flex;
+    align-items: center; /* Centra verticalmente el ícono con el texto */
+    gap: 15px;           /* Espacio entre la balanza y el texto */
+}
+
+/* Estilo base del Ícono (Grande) */
+.footer-icon-big {
+    font-size: 48px;     /* Un poco más grande para equilibrar el peso visual */
+    color: var(--rojo-marca); /* Por defecto rojo... */
+    display: flex;
+    align-items: center;
+    height: 100%;        /* Asegura que ocupe la altura del contenedor */
+}
+
+/* --- MODO BLANCO (Activo en el Footer) --- */
+
+/* 1. Ícono BLANCO */
+.footer-logo-wrapper.white-mode .footer-icon-big {
+    color: #ffffff !important; /* <--- ESTO LO HACE BLANCO */
+}
+
+/* 2. Texto "La hoja" BLANCO */
+.footer-logo-wrapper.white-mode .logo-line-1,
+.footer-logo-wrapper.white-mode .logo-line-2 {
+    color: #ffffff !important;
+}
+
+/* 3. Texto secundario "Judicial..." GRIS CLARO */
+.footer-logo-wrapper.white-mode .logo-tagline-block span {
+    color: #cccccc !important;
+}
+
+/* 4. Línea divisoria BLANCA TENUE */
+.footer-logo-wrapper.white-mode .logo-tagline-block {
+    border-left-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* =========================================
+   HEMEROTECA / BUSCADOR FECHAS
+   ========================================= */
+.date-input-wrapper input[type="date"] {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+}
+
+/* Efecto Hover en las tarjetas de edición */
+.edicion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    border-color: var(--rojo-marca) !important;
+}
+
+.edicion-card:hover i.fa-file-pdf {
+    color: var(--rojo-marca);
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+/* =========================================
+   HEMEROTECA / IMAGEN DECORATIVA
+   ========================================= */
+
+.hemeroteca-placeholder {
+    padding: 80px 5%;
+    background-color: #f8f9fa; /* Mismo gris suave del fondo */
+    text-align: center;
+    min-height: 50vh; /* Altura mínima para que no se vea vacío */
+}
+
+.placeholder-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    /* Animación de entrada suave */
+    animation: fadeIn 0.8s ease-out;
+}
+
+.archive-image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1); /* Sombra elegante */
+    display: block;
+    filter: brightness(0.95); /* Un toque sutilmente más oscuro para elegancia */
+    transition: transform 0.5s ease;
+}
+
+.archive-image:hover {
+    transform: scale(1.01); /* Efecto zoom muy sutil al pasar el mouse */
+}
+
+.placeholder-text {
+    margin-top: 30px;
+}
+
+.placeholder-text h3 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.placeholder-text p {
+    color: #666;
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Animación simple */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   CALENDARIO MODERNO (CORREGIDO Y CENTRADO)
+   ========================================= */
+
+/* 1. Ajuste del Contenedor Principal */
+.flatpickr-calendar {
+    width: 315px !important; /* Ancho fijo un poco mayor para que quepa todo */
+    border-radius: 12px !important;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15) !important;
+    border: none !important;
+    font-family: 'Manrope', sans-serif !important;
+    padding: 0 !important; /* Quitamos padding externo que causa desbordes */
+    overflow: hidden; /* Asegura que las esquinas redondeadas se respeten */
+}
+
+/* 2. Ajuste de los Contenedores Internos (Para evitar el recorte) */
+.flatpickr-innerContainer, 
+.flatpickr-rContainer, 
+.flatpickr-days, 
+.dayContainer {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+}
+
+/* 3. Encabezado del Mes (Rojo) */
+.flatpickr-months {
+    background: var(--rojo-marca) !important;
+    border-radius: 12px 12px 0 0; /* Solo esquinas de arriba */
+    padding-bottom: 5px;
+}
+
+.flatpickr-month {
+    color: white !important;
+    fill: white !important; /* Para las flechas SVG */
+    height: 50px !important;
+}
+
+.flatpickr-current-month {
+    padding-top: 15px !important;
+    font-size: 110% !important;
+}
+
+/* Flechas de navegación */
+.flatpickr-prev-month, .flatpickr-next-month {
+    padding-top: 10px !important;
+}
+.flatpickr-prev-month svg, .flatpickr-next-month svg {
+    fill: white !important;
+}
+
+/* 4. Días de la semana (L, M, M...) */
+.flatpickr-weekdays {
+    background: #b91c1c !important; /* Rojo un poco más oscuro o igual */
+    margin-bottom: 5px;
+}
+span.flatpickr-weekday {
+    background: transparent !important;
+    color: rgba(255,255,255,0.9) !important;
+    font-weight: 700 !important;
+}
+
+/* 5. La Grilla de Días (El arreglo clave) */
+.flatpickr-day {
+    border-radius: 50% !important; /* Círculos perfectos */
+    max-width: 38px !important; /* Ancho máximo por día */
+    height: 38px !important; /* Alto fijo */
+    line-height: 38px !important; /* Centrado vertical del texto */
+    margin: 3px !important; /* Espacio entre bolitas */
+    border: 1px solid transparent !important;
+    box-shadow: none !important; /* Quitar sombras por defecto */
+}
+
+/* Día seleccionado */
+.flatpickr-day.selected, 
+.flatpickr-day.startRange, 
+.flatpickr-day.endRange {
+    background: var(--rojo-marca) !important;
+    color: white !important;
+    border-color: var(--rojo-marca) !important;
+    font-weight: bold;
+}
+
+/* Hover suave */
+.flatpickr-day:hover {
+    background: #fceceb !important; /* Rojo muy pálido */
+}
+
+/* Día de hoy */
+.flatpickr-day.today {
+    border: 1px solid var(--rojo-marca) !important;
+    color: var(--rojo-marca) !important;
+}
+.flatpickr-day.today:hover {
+    background: var(--rojo-marca) !important;
+    color: white !important;
+}
+
+/* =========================================
+   ESTILOS DE FORMULARIOS
+   ========================================= */
+
+.update-badge {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.update-badge i {
+    color: green; /* Icono verde para indicar "al día" */
+    margin-right: 4px;
+}
+
+/* Ajuste para que la grilla se vea limpia */
+.download-card {
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.download-card:hover {
+    border-color: var(--rojo-marca);
+    transform: translateY(-3px);
+}
+/* =========================================
+   ESTILOS DE CATEGORÍAS (FORMULARIOS)
+   ========================================= */
+
+.downloads-section {
+    padding: 80px 5%;
+    background: #f8f9fa;
+    max-width: 1300px; /* Limita el ancho para que no se estire demasiado */
+    margin: 0 auto;
+}
+
+.category-block {
+    margin-bottom: 20px;
+}
+
+.category-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* El icono rojo al lado del título */
+.category-title i {
+    color: var(--rojo-marca);
+    background: #fceceb; /* Fondo rojo muy suave */
+    width: 45px; height: 45px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+/* Línea divisoria entre secciones */
+.category-divider {
+    border: 0;
+    height: 1px;
+    background: #e5e7eb;
+    margin: 60px 0; /* Espacio generoso entre categorías */
+}
+
+/* =========================================
+   ACORDEÓN DE FORMULARIOS (RETRACTIL)
+   ========================================= */
+
+.category-header {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.category-header:hover {
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+    border-color: #eee;
+}
+
+/* Estado Activo (Cuando está abierto) */
+.category-header.active {
+    border-left: 5px solid var(--rojo-marca);
+}
+
+.category-title {
+    margin: 0 !important; /* Quitamos el margen viejo */
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Icono de la flecha (Chevron) */
+.toggle-icon {
+    font-size: 18px;
+    color: #999;
+    transition: transform 0.4s ease;
+}
+
+/* Girar flecha cuando está activo */
+.category-header.active .toggle-icon {
+    transform: rotate(180deg);
+    color: var(--rojo-marca);
+}
+
+/* El contenedor oculto */
+.category-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out;
+    opacity: 0;
+}
+
+/* Clase para abrirlo */
+.category-content.open {
+    opacity: 1;
+    margin-top: 20px; /* Espacio entre título y tarjetas */
+}

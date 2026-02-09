@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hemeroteca | La Hoja</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/es.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="brand">
+            <div class="logo-stacked-container">
+                <div class="logo-title-block">
+                    <span class="logo-line-1">La</span>
+                    <span class="logo-line-2">hoja</span>
+                </div>
+                <div class="logo-tagline-block">
+                    <span>Judicial</span>
+                    <span>y Comercial</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-menu" id="nav-menu">
+            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="edictos.html" class="nav-link active">Edictos</a> <a href="servicios.html" class="nav-link">Servicios</a>
+            <a href="tarifas.html" class="nav-link">Tarifas</a>
+            <a href="formularios.html" class="nav-link">Formularios</a>
+            <a href="contacto.html" class="nav-link">Contacto</a>
+            
+            <div class="mobile-actions">
+                <a href="https://wa.me/59894468244?text=Hola,%20quiero%20publicar%20un%20aviso" class="btn-primary" target="_blank">Publicar Aviso</a>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <a href="https://wa.me/59894468244?text=Hola,%20quiero%20publicar%20un%20aviso" class="btn-primary desktop-only" target="_blank">Publicar Aviso</a>
+            
+            <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="page-header" style="background: #111; color: white; padding: 80px 5% 40px; text-align: center;">
+        <h1 style="font-size: 38px; font-weight: 800; margin-bottom: 10px;">Hemeroteca Digital</h1>
+        <p style="color: #aaa; max-width: 500px; margin: 0 auto; font-size: 15px;">
+            Consulte nuestro archivo histórico oficial. Seleccione una fecha para visualizar la edición.
+        </p>
+    </section>
+
+    <section style="background: #f8f9fa; padding: 0 5%; margin-top: -30px;">
+        <div class="search-container" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); display: flex; gap: 20px; align-items: end; flex-wrap: wrap; max-width: 900px; margin: 0 auto; position: relative; z-index: 10;">
+            
+            <div style="flex-grow: 1; min-width: 250px;">
+                <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #444; font-size: 13px;">SELECCIONE FECHA:</label>
+                
+                <div class="date-input-wrapper" style="position: relative;">
+                    <input type="text" class="search-input" placeholder="dd/mm/aaaa" style="width: 100%; padding: 12px 45px 12px 15px; border: 1px solid #ddd; border-radius: 6px; font-family: 'Manrope'; font-size: 16px; color: #333; background: white;">
+                    
+                    <i class="fa-regular fa-calendar" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--rojo-marca); font-size: 18px; pointer-events: none;"></i>
+                </div>
+            </div>
+
+            <button class="btn-primary" style="height: 48px; padding: 0 30px; border-radius: 6px;">
+                <i class="fa-solid fa-search"></i> &nbsp; Buscar Edición
+            </button>
+        </div>
+    </section>
+
+    <section class="hemeroteca-placeholder">
+        <div class="placeholder-content">
+            <img src="img/diario_mesa.jpg" alt="Ediciones La Hoja" class="archive-image">
+            <div class="placeholder-text">
+                <h3>Archivo Histórico Disponible</h3>
+                <p>Nuestra base de datos contiene ediciones digitalizadas para su consulta legal y comercial.</p>
+            </div>
+        </div>
+        
+        <div id="resultados-busqueda" style="display: none; padding-top: 50px;">
+            </div>
+    </section>
+
+    <footer class="footer-dark">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="footer-brand">
+                    <div class="footer-logo-wrapper white-mode">
+                        <i class="fa-solid fa-scale-balanced footer-icon-big"></i>
+                        <div class="logo-stacked-container">
+                            <div class="logo-title-block">
+                                <span class="logo-line-1">La</span>
+                                <span class="logo-line-2">hoja</span>
+                            </div>
+                            <div class="logo-tagline-block">
+                                <span>Judicial</span>
+                                <span>y Comercial</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="footer-desc">Desde 1976 brindando transparencia, seguridad jurídica y servicios de calidad a los profesionales de Uruguay.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Menú</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="edictos.html">Buscador de Edictos</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="tarifas.html">Tarifas Oficiales</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contáctenos</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-location-dot"></i><span><strong>Av. 18 de Julio 1730</strong><br>Galería del Notariado, Local 120</span></li>
+                    <li><i class="fa-brands fa-whatsapp"></i><span><a href="https://wa.me/59894468244" target="_blank">094 468 244</a></span></li>
+                    <li><i class="fa-solid fa-phone"></i><span>2402 2628</span></li>
+                    <li><i class="fa-solid fa-envelope"></i><span>lahoja19@gmail.com</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright">© 2026 La Hoja Judicial y Comercial. Todos los derechos reservados.</div>
+    </footer>
+    
+    <script src="js/main.js"></script>
+    <script>
+        // Inicializar el calendario moderno
+        flatpickr(".search-input", {
+            locale: "es",              // Idioma Español
+            dateFormat: "d/m/Y",       // Formato día/mes/año
+            disableMobile: "true",     // Forzar el diseño moderno incluso en móviles
+            theme: "light",            // Tema claro
+            maxDate: "today",          // No permitir elegir fechas futuras
+            onChange: function(selectedDates, dateStr, instance) {
+                console.log("Fecha seleccionada: " + dateStr);
+            }
+        });
+    </script>
+    <div id="pdf-viewer-modal" class="pdf-modal">
+        <div class="pdf-toolbar">
+            <div class="pdf-title">
+                <i class="fa-solid fa-book-open"></i> &nbsp; Edición Digital
+            </div>
+            
+            <div class="pdf-controls">
+                <button id="zoom-out" class="control-btn" title="Alejar"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                <button id="zoom-in" class="control-btn" title="Acercar"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                <span style="border-left: 1px solid #ddd; margin: 0 10px; height: 20px;"></span>
+                <button id="prev-page" class="control-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                <span style="margin: 0 10px;"><span id="page-num">1</span> / <span id="page-count">--</span></span>
+                <button id="next-page" class="control-btn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="pdf-actions">
+                <a href="img/diario_hoy.pdf" id="download-link" class="action-btn" download><i class="fa-solid fa-download"></i> <span class="desktop-only">Descargar</span></a>
+                <button onclick="cerrarVisorPDF()" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+        
+        <div class="pdf-container">
+            <canvas id="the-canvas"></canvas>
+        </div>
+    </div>
+
+</body>
+</html>

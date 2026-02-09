@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Hoja - Judicial y Comercial</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="brand">
+            <i class="fa-solid fa-scale-balanced logo-icon"></i>
+            <div class="logo-stacked-container">
+                <div class="logo-title-block">
+                    <span class="logo-line-1">La</span>
+                    <span class="logo-line-2">hoja</span>
+                </div>
+                
+                <div class="logo-tagline-block">
+                    <span>Judicial</span>
+                    <span>y Comercial</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-menu" id="nav-menu">
+            <a href="index.html" class="nav-link active">Inicio</a> <a href="edictos.html" class="nav-link">Edictos</a>
+            <a href="servicios.html" class="nav-link">Servicios</a>
+            <a href="tarifas.html" class="nav-link">Tarifas</a>
+            <a href="formularios.html" class="nav-link">Formularios</a>
+            <a href="contacto.html" class="nav-link">Contacto</a>
+            
+            <div class="mobile-actions">
+                <a href="https://wa.me/59894468244?text=Hola,%20quiero%20publicar%20un%20aviso" class="btn-primary" target="_blank">Publicar Aviso</a>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <a href="https://wa.me/59894468244?text=Hola,%20quiero%20publicar%20un%20aviso" class="btn-primary desktop-only" target="_blank">Publicar Aviso</a>
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>La seguridad jurídica de <span class="highlight">Uruguay</span>, ahora digital.</h1>
+            <p>Acceda a la edición diaria, busque edictos históricos y gestione sus publicaciones desde cualquier lugar.</p>
+            
+            <div class="hero-buttons">
+                <button onclick="abrirVisorPDF()" class="btn-primary large">
+                    <i class="fa-regular fa-file-pdf"></i> Leer Edición de Hoy
+                </button>
+                
+                <div style="margin-top: 15px; font-size: 14px;">
+                    <span style="color: #666;">¿Busca una fecha pasada?</span>
+                    <a href="edictos.html" style="color: var(--rojo-marca); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--rojo-marca);">
+                        Ver más ->
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item"><strong>+50</strong> <span>Años</span></div>
+                <div class="stat-item"><strong>24hs</strong> <span>Online</span></div>
+                <div class="stat-item"><strong>10k</strong> <span>Lectores</span></div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="live-badge"><i class="fa-solid fa-circle-check"></i> Disponible Hoy</div>
+            <div class="paper-preview" id="paper-preview-container" onclick="abrirVisorPDF()">
+                <div id="pdf-loading" class="loading-overlay">
+                    <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 24px; color: var(--rojo-marca); margin-bottom: 10px;"></i>
+                    Generando Portada...
+                </div>
+                <canvas id="pdf-render" style="display:none;"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <div class="ticker-wrap" onmouseover="this.querySelector('.ticker').style.animationPlayState = 'paused'" onmouseout="this.querySelector('.ticker').style.animationPlayState = 'running'">
+        <div class="ticker" id="ticker-content">
+            <div class="ticker-item">Cargando Mercado...</div>
+        </div>
+    </div>
+
+    <section class="services" style="padding: 100px 5%; background: #f8f9fa;">
+        <div class="section-header">
+            <h2 class="section-title">Soluciones a su Medida</h2>
+            <p class="section-subtitle">Servicios especializados con la calidad y confianza de siempre.</p>
+        </div>
+        
+        <div class="grid-services-detailed">
+            
+            <div class="service-card-pro">
+                <div class="card-icon-top">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3>Para Profesionales</h3>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Encuadernado de Protocolos</li>
+                    <li><i class="fa-solid fa-check"></i> Presentación de Escritos</li>
+                    <li><i class="fa-solid fa-check"></i> Carpetines Personalizados</li>
+                    <li><i class="fa-solid fa-check"></i> Avisos Judiciales y Gestoría</li>
+                </ul>
+                <a href="servicios.html" class="btn-outline full-width">Más Información</a>
+            </div>
+
+            <div class="service-card-pro featured">
+                <div class="card-icon-top">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <h3>Servicios Corporativos</h3>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Rúbrica de Libros de Comercio</li>
+                    <li><i class="fa-solid fa-check"></i> Copiado de Actas y Balances</li>
+                    <li><i class="fa-solid fa-check"></i> Emisión de Acciones</li>
+                    <li><i class="fa-solid fa-check"></i> Publicaciones Oficiales</li>
+                </ul>
+                <a href="https://wa.me/59894468244?text=Hola,%20me%20interesa%20un%20presupuesto%20para%20Servicios%20Corporativos" target="_blank" class="btn-primary full-width">
+                    <i class="fa-brands fa-whatsapp"></i> Solicitar Presupuesto
+                </a>
+            </div>
+
+            <div class="service-card-pro">
+                <div class="card-icon-top">
+                    <i class="fa-solid fa-print"></i>
+                </div>
+                <h3>Papelería y Técnica</h3>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Copia y Escaneo de Planos</li>
+                    <li><i class="fa-solid fa-check"></i> Fotocopias Color y B/N</li>
+                    <li><i class="fa-solid fa-check"></i> Copias Notariales Certificadas</li>
+                    <li><i class="fa-solid fa-check"></i> Insumos de Oficina</li>
+                </ul>
+                <a href="https://wa.me/59894468244?text=Hola,%20quisiera%20consultar%20precios%20de%20Papelería%20y%20Copias" target="_blank" class="btn-outline full-width">
+                    <i class="fa-brands fa-whatsapp"></i> Consultar Precios
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta-modern">
+        <div class="cta-content">
+            <h2>¿Necesita asistencia personalizada?</h2>
+            <p>Nuestro equipo está disponible en línea para resolver sus dudas o cotizar su aviso al instante.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/59894468244" target="_blank" class="btn-primary">
+                    <i class="fa-brands fa-whatsapp"></i> Hablar por WhatsApp
+                </a>
+                <a href="contacto.html" class="btn-outline white-border">
+                    Ver Ubicación
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-dark">
+        <div class="footer-container">
+            
+            <div class="footer-col">
+                <div class="footer-brand">
+                    
+                    <div class="footer-logo-wrapper white-mode">
+                        
+                        <i class="fa-solid fa-scale-balanced footer-icon-big"></i>
+                        
+                        <div class="logo-stacked-container">
+                            <div class="logo-title-block">
+                                <span class="logo-line-1">La</span>
+                                <span class="logo-line-2">hoja</span>
+                            </div>
+                            <div class="logo-tagline-block">
+                                <span>Judicial</span>
+                                <span>y Comercial</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                <p class="footer-desc">
+                    Desde 1976 brindando transparencia, seguridad jurídica y servicios de calidad a los profesionales de Uruguay.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Menú</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="edictos.html">Buscador de Edictos</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="tarifas.html">Tarifas Oficiales</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contáctenos</h4>
+                <ul class="footer-contact">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>
+                            <strong>Av. 18 de Julio 1730</strong><br>
+                            Galería del Notariado, Local 120<br>
+                            Montevideo
+                        </span>
+                    </li>
+                    <li>
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span><a href="https://wa.me/59894468244" target="_blank">094 468 244</a></span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>2402 2628</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>lahoja19@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-copyright">
+            &copy; 2026 La Hoja Judicial y Comercial. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <div id="pdf-viewer-modal" class="pdf-modal">
+        <div class="pdf-toolbar">
+            <div class="pdf-title">
+                <i class="fa-solid fa-book-open"></i> &nbsp; Edición Impresa
+            </div>
+            
+            <div class="pdf-controls">
+                <button id="zoom-out" class="control-btn" title="Alejar"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                <button id="zoom-in" class="control-btn" title="Acercar"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                <span style="border-left: 1px solid #ddd; margin: 0 10px; height: 20px;"></span>
+                <button id="prev-page" class="control-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                <span style="margin: 0 10px;"><span id="page-num">1</span> / <span id="page-count">--</span></span>
+                <button id="next-page" class="control-btn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="pdf-actions">
+                <a href="#" id="download-link" class="action-btn" download><i class="fa-solid fa-download"></i> <span class="desktop-only">Descargar</span></a>
+                <button onclick="cerrarVisorPDF()" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+        <div class="pdf-container">
+            <canvas id="the-canvas"></canvas>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
